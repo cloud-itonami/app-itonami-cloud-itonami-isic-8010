@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8010
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityprivatesecurityops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8010")
+  (:iri-base "https://itonami.cloud/ns/community-private-security-ops#")
+
+  (class :community-private-security-ops/GuardShiftSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:community-private-security-ops/DomainGovernedArtifact])
+    (:primary-key :community-private-security-ops/scheduleId)
+    (:required [:community-private-security-ops/scheduleId :community-private-security-ops/shiftDate :community-private-security-ops/shiftStart :community-private-security-ops/shiftEnd :community-private-security-ops/assignedGuardId :community-private-security-ops/patrolZone :community-private-security-ops/status :community-private-security-ops/supplyId :community-private-security-ops/operatorId])
+    (:invariant "No action in this ontology shall dispatch a guard to an incident or authorize any physical intervention; all actions are administrative coor")
+    (:meaning "Governance invariant ensuring no automated dispatch or physical intervention occurs"))
+
+  (class :community-private-security-ops/PatrolCheckpointLog
+    (:extends [:kotoba/Resource])
+    (:implements [:community-private-security-ops/DomainGovernedArtifact])
+    (:primary-key :community-private-security-ops/logId)
+    (:required [:community-private-security-ops/logId :community-private-security-ops/checkpointId :community-private-security-ops/patrolTimestamp :community-private-security-ops/guardId :community-private-security-ops/observationNotes :community-private-security-ops/anomalyFlagged :community-private-security-ops/zoneCode :community-private-security-ops/flagId])
+    (:invariant "Every IncidentConcernFlag must be escalated to a human reviewer before any resolution; automated resolution is prohibited.")
+    (:meaning "Governance invariant ensuring incident concerns are always escalated to humans"))
+
+  (class :community-private-security-ops/IncidentConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:community-private-security-ops/DomainGovernedArtifact])
+    (:primary-key :community-private-security-ops/flagId)
+    (:required [:community-private-security-ops/flagId :community-private-security-ops/severityLevel :community-private-security-ops/description :community-private-security-ops/reportedBy :community-private-security-ops/escalatedTo :community-private-security-ops/flaggedAt :community-private-security-ops/resolved])
+    (:invariant "Every mutation to any objectType must produce an append-only audit ledger entry with actor identity, timestamp, and before/after state.")
+    (:meaning "Governance invariant ensuring all state changes are recorded in an immutable audit ledger"))
+
+  (class :community-private-security-ops/EquipmentSupplyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-private-security-ops/DomainGovernedArtifact])
+    (:primary-key :community-private-security-ops/supplyId)
+    (:required [:community-private-security-ops/supplyId :community-private-security-ops/equipmentType :community-private-security-ops/quantity :community-private-security-ops/allocatedGuardId :community-private-security-ops/allocationDate :community-private-security-ops/returnDate :community-private-security-ops/inService])
+    (:invariant "Only an OperatorIdentity with active=true and a valid licenseNumber may create or modify GuardShiftSchedule records.")
+    (:meaning "Governance invariant ensuring only qualified operators can manage schedules"))
+
+  (class :community-private-security-ops/SecurityZone
+    (:extends [:kotoba/Resource])
+    (:implements [:community-private-security-ops/DomainGovernedArtifact])
+    (:primary-key :community-private-security-ops/zoneId)
+    (:required [:community-private-security-ops/zoneId :community-private-security-ops/zoneName :community-private-security-ops/zoneCode :community-private-security-ops/areaSize :community-private-security-ops/riskLevel :community-private-security-ops/active :community-private-security-ops/scheduleId :community-private-security-ops/logId])
+    (:invariant "Every SecurityZone must have a riskLevel between 1 and 5 assigned before it can be linked to any GuardShiftSchedule.")
+    (:meaning "Governance invariant ensuring zones carry risk assessments"))
+
+  (class :community-private-security-ops/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:community-private-security-ops/DomainGovernedArtifact])
+    (:primary-key :community-private-security-ops/operatorId)
+    (:required [:community-private-security-ops/operatorId :community-private-security-ops/displayName :community-private-security-ops/licenseNumber :community-private-security-ops/registeredAt :community-private-security-ops/active :community-private-security-ops/lastLogin])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verified identity record for the qualified human operator who runs the security coordination layer."))
+
+  (relation :community-private-security-ops/guardShiftAssignedToZone
+    (:from :community-private-security-ops/GuardShiftSchedule)
+    (:to :community-private-security-ops/SecurityZone)
+    (:foreign-key :community-private-security-ops/scheduleId))
+
+  (relation :community-private-security-ops/patrolLogInZone
+    (:from :community-private-security-ops/PatrolCheckpointLog)
+    (:to :community-private-security-ops/SecurityZone)
+    (:foreign-key :community-private-security-ops/logId))
+
+  (relation :community-private-security-ops/incidentFlagLinkedToPatrolLog
+    (:from :community-private-security-ops/IncidentConcernFlag)
+    (:to :community-private-security-ops/PatrolCheckpointLog)
+    (:foreign-key :community-private-security-ops/flagId))
+
+  (relation :community-private-security-ops/equipmentAllocatedToGuardShift
+    (:from :community-private-security-ops/EquipmentSupplyRecord)
+    (:to :community-private-security-ops/GuardShiftSchedule)
+    (:foreign-key :community-private-security-ops/supplyId))
+
+  (relation :community-private-security-ops/operatorOwnsOperation
+    (:from :community-private-security-ops/OperatorIdentity)
+    (:to :community-private-security-ops/GuardShiftSchedule)
+    (:foreign-key :community-private-security-ops/operatorId))
+
+  (action :community-private-security-ops/draft-shift-schedule
+    (:target :community-private-security-ops/GuardShiftSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new draft guard shift schedule record for operator review. Does not dispatch or assign any guard."))
+
+  (action :community-private-security-ops/log-patrol-checkpoint
+    (:target :community-private-security-ops/PatrolCheckpointLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a patrol checkpoint visit with timestamp, observations, and anomaly flagging."))
+
+  (action :community-private-security-ops/raise-incident-concern
+    (:target :community-private-security-ops/IncidentConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a potential incident concern and escalates it to a designated human reviewer. No automated resolution."))
+
+  (action :community-private-security-ops/allocate-equipment
+    (:target :community-private-security-ops/EquipmentSupplyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates an equipment or uniform supply allocation record linking equipment to a guard shift."))
+
+  (action :community-private-security-ops/register-security-zone
+    (:target :community-private-security-ops/SecurityZone)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new geographic or logical security zone with risk assessment and activation status."))
+
+  (action :community-private-security-ops/verify-operator-identity
+    (:target :community-private-security-ops/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies and activates a qualified operator identity record for the security coordination layer."))
+
+)
