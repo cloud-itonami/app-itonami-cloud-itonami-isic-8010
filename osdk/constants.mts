@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8010" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-801-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communityprivatesecurityops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8010" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8010" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Private Security Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 8010 — administrative coordination of private security activities including guard-shift scheduling, patrol logging, incident-concern flagging, and equipment coordination, stric" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-private-security-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8010 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8010: cloud-itonami-8010" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8010ToRepositoryAnchor",
+    "fromObject": "Isic8010SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8010ToCanonicalParent",
+    "fromObject": "Isic8010SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8010-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "GuardShiftSchedule": "scheduleId",
-  "PatrolCheckpointLog": "logId",
-  "IncidentConcernFlag": "flagId",
-  "EquipmentSupplyRecord": "supplyId",
-  "SecurityZone": "zoneId",
-  "OperatorIdentity": "operatorId"
+  "Isic8010SchemeEntry": "schemeEntryId",
+  "Isic8010ConceptNode": "conceptNodeId",
+  "Isic8010CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8010Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "draft-shift-schedule": {
-    "objectType": "GuardShiftSchedule",
-    "primaryKey": "scheduleId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8010SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "log-patrol-checkpoint": {
-    "objectType": "PatrolCheckpointLog",
-    "primaryKey": "logId"
+  "register-concept-node": {
+    "objectType": "Isic8010ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "raise-incident-concern": {
-    "objectType": "IncidentConcernFlag",
-    "primaryKey": "flagId"
-  },
-  "allocate-equipment": {
-    "objectType": "EquipmentSupplyRecord",
-    "primaryKey": "supplyId"
-  },
-  "register-security-zone": {
-    "objectType": "SecurityZone",
-    "primaryKey": "zoneId"
-  },
-  "verify-operator-identity": {
-    "objectType": "OperatorIdentity",
-    "primaryKey": "operatorId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8010CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
