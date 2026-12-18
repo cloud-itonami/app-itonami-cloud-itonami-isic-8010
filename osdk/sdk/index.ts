@@ -1,23 +1,16 @@
-export {
-  allocateEquipment,
-  draftShiftSchedule,
-  logPatrolCheckpoint,
-  raiseIncidentConcern,
-  registerSecurityZone,
-  verifyOperatorIdentity,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EquipmentSupplyRecord,
-  GuardShiftSchedule,
-  IncidentConcernFlag,
-  OperatorIdentity,
-  PatrolCheckpointLog,
-  SecurityZone,
+  RepositoryAnchor,
+  Isic8010ConceptNode,
+  Isic8010CrosswalkEdge,
+  Isic8010Receipt,
+  Isic8010SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

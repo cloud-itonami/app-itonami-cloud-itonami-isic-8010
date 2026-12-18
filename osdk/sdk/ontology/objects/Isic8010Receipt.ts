@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SecurityZone } from './SecurityZone.js';
-import type { EquipmentSupplyRecord } from './EquipmentSupplyRecord.js';
-import type { OperatorIdentity } from './OperatorIdentity.js';
+import type { Isic8010SchemeEntry } from './Isic8010SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GuardShiftSchedule {
+export namespace Isic8010Receipt {
   export type PropertyKeys =
-    | 'assignedGuardId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorId'
-    | 'patrolZone'
-    | 'scheduleId'
-    | 'shiftDate'
-    | 'shiftEnd'
-    | 'shiftStart'
-    | 'status'
-    | 'supplyId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly managedSchedules: $SingleLinkAccessor<OperatorIdentity>;
-    readonly supplyRecords: $SingleLinkAccessor<EquipmentSupplyRecord>;
-    readonly zone: SecurityZone.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8010SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedGuardId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedGuardId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,51 +70,39 @@ export namespace GuardShiftSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatrolZone'
+     *   display name: 'ReceiptId'
      */
-    readonly patrolZone: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'RootCid'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'SchemeEntryId'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'StorageBackend'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SupplyId'
-     */
-    readonly supplyId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,38 +115,44 @@ export namespace GuardShiftSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GuardShiftSchedule, GuardShiftSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8010Receipt, Isic8010Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuardShiftSchedule.Props = keyof GuardShiftSchedule.Props,
-  > = $Osdk.Instance<GuardShiftSchedule, OPTIONS, K>;
+    K extends keyof Isic8010Receipt.Props = keyof Isic8010Receipt.Props,
+  > = $Osdk.Instance<Isic8010Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuardShiftSchedule.Props = keyof GuardShiftSchedule.Props,
+    K extends keyof Isic8010Receipt.Props = keyof Isic8010Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GuardShiftSchedule extends $ObjectTypeDefinition {
+export interface Isic8010Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GuardShiftSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isic8010Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GuardShiftSchedule.ObjectSet;
-    props: GuardShiftSchedule.Props;
-    linksType: GuardShiftSchedule.Links;
-    strictProps: GuardShiftSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'GuardShiftSchedule';
-    description: 'A proposed back-office scheduling record for guard shifts, drafted by the operator and never auto-dispatched.';
-    displayName: 'Guard Shift Schedule';
+    objectSet: Isic8010Receipt.ObjectSet;
+    props: Isic8010Receipt.Props;
+    linksType: Isic8010Receipt.Links;
+    strictProps: Isic8010Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8010Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8010.';
+    displayName: 'ISIC-8010 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,26 +160,24 @@ export interface GuardShiftSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedSchedules: $ObjectMetadata.Link<OperatorIdentity, false>;
-      supplyRecords: $ObjectMetadata.Link<EquipmentSupplyRecord, false>;
-      zone: $ObjectMetadata.Link<SecurityZone, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8010SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedGuardId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedGuardId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,51 +205,39 @@ export interface GuardShiftSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatrolZone'
+       *   display name: 'ReceiptId'
        */
-      patrolZone: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'RootCid'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'SchemeEntryId'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'StorageBackend'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SupplyId'
-       */
-      supplyId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -275,22 +250,28 @@ export interface GuardShiftSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GuardShiftSchedule';
+    rid: 'ri.Isic8010Receipt';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GuardShiftSchedule = {
+export const Isic8010Receipt = {
   type: 'object',
-  apiName: 'GuardShiftSchedule',
+  apiName: 'Isic8010Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GuardShiftSchedule',
+    rid: 'ri.Isic8010Receipt',
   },
-} satisfies GuardShiftSchedule & { internalDoNotUseMetadata: { rid: string } } as GuardShiftSchedule;
+} satisfies Isic8010Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8010Receipt;
